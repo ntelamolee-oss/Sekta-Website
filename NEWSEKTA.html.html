@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sekta - Premium Unisex Skullcaps</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background-color: #f8f8f8;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #fff;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #000;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1a1a1a;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: #666;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f0f0f0 0%, #ffffff 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background-color: #000;
+            color: #fff;
+            padding: 0.5rem 1.5rem;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 4rem 2rem;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Products Section */
+        .products {
+            background-color: #fff;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .product-card {
+            background-color: #f8f8f8;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid #e0e0e0;
+        }
+
+        .product-image-wrapper {
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #fff;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: translateY(-15px);
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-description {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 1rem;
+        }
+
+        /* Styling & Lookbook Section */
+        .styling-lookbook {
+            background-color: #f8f8f8;
+        }
+
+        .lookbook-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .lookbook-card {
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .lookbook-image-wrapper {
+            overflow: hidden;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #fff;
+        }
+
+        .lookbook-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .lookbook-card:hover .lookbook-image {
+            transform: translateY(-15px);
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
+        }
+
+        /* About Section */
+        .about {
+            background-color: #fff;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .about-text p {
+            margin-bottom: 1.2rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            flex: 1;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+        }
+
+        /* Versatility Section */
+        .versatility {
+            background-color: #f8f8f8;
+        }
+
+        .versatility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .versatility-card {
+            background-color: #fff;
+            padding: 2rem;
+            border-left: 4px solid #000;
+        }
+
+        .versatility-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .versatility-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* How to Order Section */
+        .how-to-order {
+            background-color: #fff;
+        }
+
+        .order-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .step {
+            text-align: center;
+        }
+
+        .step-number {
+            background-color: #000;
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        .step h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .step p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .instagram-cta {
+            background-color: #f8f8f8;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+            border: 2px solid #000;
+        }
+
+        .instagram-cta p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .instagram-handle {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #000;
+            letter-spacing: 1px;
+        }
+
+        /* Payment & Delivery */
+        .payment-delivery {
+            background-color: #f8f8f8;
+        }
+
+        .payment-delivery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .payment-delivery-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .payment-method, .delivery-info {
+            background-color: #fff;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 3px solid #000;
+        }
+
+        .payment-method h4, .delivery-info h4 {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-method p, .delivery-info p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* FAQ Section */
+        .faq {
+            background-color: #fff;
+        }
+
+        .faq-items {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 1.5rem;
+        }
+
+        .faq-question {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #000;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.8rem;
+        }
+
+        .faq-question:hover {
+            color: #666;
+        }
+
+        .faq-answer {
+            color: #666;
+            line-height: 1.7;
+            display: none;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: #f8f8f8;
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-method {
+            margin-bottom: 2rem;
+        }
+
+        .contact-method h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-method p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .email-display {
+            background-color: #fff;
+            padding: 1.5rem;
+            border: 2px solid #000;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 1rem 0;
+        }
+
+        .instagram-link {
+            background-color: #000;
+            color: #fff;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            display: inline-block;
+            margin: 1rem 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .instagram-link:hover {
+            background-color: #333;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        footer a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-note {
+            font-size: 0.9rem;
+            color: #ccc;
+            margin-top: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-delivery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section h2 {
+                font-size: 1.8rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lookbook-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lookbook-image-wrapper {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">SEKTA</div>
+            <ul class="nav-links">
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#order">Order</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>SEKTA</h1>
+        <p>Premium Unisex Skullcaps</p>
+        <div class="hero-tag">Est. May 2026 • Namibia</div>
+        <p style="color: #888; font-size: 1rem; letter-spacing: 0.5px;">Elevated Streetwear Essentials</p>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2>Our Collection</h2>
+            <div class="products-grid">
+                <!-- White Skullcap -->
+                <div class="product-card">
+                    <div class="product-image-wrapper">
+                        <img src="ClassicWhite.JPG" alt="White Sekta Skullcap" class="product-image">
+                    </div>
+                    <div class="product-name">Classic White</div>
+                    <div class="product-description">
+                        Clean white finish with signature Sekta branding. Versatile and essential for any wardrobe. Unisex fit suits all styles.
+                    </div>
+                    <div class="product-price">N$160</div>
+                </div>
+
+                <!-- Black Skullcap -->
+                <div class="product-card">
+                    <div class="product-image-wrapper">
+                        <img src="PremiumGold.JPG" alt="Black Sekta Skullcap" class="product-image">
+                    </div>
+                    <div class="product-name">Premium Gold</div>
+                    <div class="product-description">
+                        Sleek black finish with gold embroidered Sekta logo. Perfect for street aesthetic and layered looks. Unisex design.
+                    </div>
+                    <div class="product-price">N$160</div>
+                </div>
+
+                <!-- Premium White Skullcap -->
+                <div class="product-card">
+                    <div class="product-image-wrapper">
+                        <img src="ClassicBlack.JPG" alt="Premium White Sekta Skullcap" class="product-image">
+                    </div>
+                    <div class="product-name">Classic Black</div>
+                    <div class="product-description">
+                        Premium cotton construction with embroidered Sekta branding. Superior quality and finish. Unisex fit for all.
+                    </div>
+                    <div class="product-price">N$160</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Styling & Lookbook Section -->
+    <section class="styling-lookbook">
+        <div class="container">
+            <h2>Styling & Lookbook</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 3rem; font-size: 1rem;">See how Sekta fits into your streetwear aesthetic</p>
+            <div class="lookbook-grid">
+                <!-- Lifestyle Shot 1 -->
+                <div class="lookbook-card">
+                    <div class="lookbook-image-wrapper">
+                        <img src="24c861da-525a-4c2f-997e-7a094a5c1860.JPG" alt="Sekta Streetwear Styling" class="lookbook-image">
+                    </div>
+                </div>
+
+                <!-- Lifestyle Shot 2 -->
+                <div class="lookbook-card">
+                    <div class="lookbook-image-wrapper">
+                        <img src="UrbanLook.JPG" alt="Sekta Urban Look" class="lookbook-image">
+                    </div>
+                </div>
+
+                <!-- Lifestyle Shot 3 -->
+                <div class="lookbook-card">
+                    <div class="lookbook-image-wrapper">
+                        <img src="d95e7dc5-356f-43aa-98c4-4b2385dbec09.JPG" alt="Sekta Versatile Style" class="lookbook-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About Sekta</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Namibian Premium Streetwear</h3>
+                    <p>Sekta was established in May 2026 as a Namibian brand dedicated to elevating everyday streetwear. Our mission is to provide high-quality, unisex essentials that resonate with the modern street culture aesthetic.</p>
+                    <p>We believe in simplicity, quality, and authenticity. Each skullcap is crafted with attention to detail and designed to be a staple piece in your wardrobe.</p>
+                    <p>Unlike mass-produced alternatives, Sekta focuses on limited runs and quality construction. We're not just about selling products; we're about building a community of individuals who appreciate premium streetwear.</p>
+                </div>
+                <div class="about-stats">
+                    <div>
+                        <div class="stat">
+                            <div class="stat-number">2026</div>
+                            <div class="stat-label">Year Established</div>
+                        </div>
+                        <div class="stat" style="margin-top: 2rem;">
+                            <div class="stat-number">NAM</div>
+                            <div class="stat-label">Origin</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Versatility Section -->
+    <section class="versatility">
+        <div class="container">
+            <h2>Why Choose Sekta</h2>
+            <div class="versatility-grid">
+                <div class="versatility-card">
+                    <h4>Premium Quality</h4>
+                    <p>Each Sekta skullcap is made with premium materials and careful construction. We don't compromise on quality, ensuring your piece lasts.</p>
+                </div>
+                <div class="versatility-card">
+                    <h4>Unisex Design</h4>
+                    <p>Designed for everyone. Our skullcaps are crafted to fit all individuals, regardless of gender, making them truly inclusive essentials.</p>
+                </div>
+                <div class="versatility-card">
+                    <h4>Authentic Aesthetic</h4>
+                    <p>True to UK streetwear roots and contemporary style. Sekta captures the essence of modern street culture without trying too hard.</p>
+                </div>
+                <div class="versatility-card">
+                    <h4>Versatile Styling</h4>
+                    <p>White or black, our skullcaps complement any look—from black tracksuits to casual everyday wear. Complete flexibility.</p>
+                </div>
+                <div class="versatility-card">
+                    <h4>Established Presence</h4>
+                    <p>A Namibian brand with international quality standards. Sekta represents local excellence in the global streetwear community.</p>
+                </div>
+                <div class="versatility-card">
+                    <h4>Competitive Advantage</h4>
+                    <p>While others offer generic basics, Sekta delivers premium, thoughtfully designed pieces at competitive prices. Better than average—established quality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Order Section -->
+    <section id="order" class="how-to-order">
+        <div class="container">
+            <h2>How to Order</h2>
+            <div class="order-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Choose Your Cap</h4>
+                    <p>Select from our white or black classic designs above.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>DM Us</h4>
+                    <p>Message @sekta.na on Instagram with your order details.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Complete Payment</h4>
+                    <p>Choose your preferred payment method and complete transaction.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h4>Receive Your Sekta</h4>
+                    <p>Your order will be delivered to you shortly.</p>
+                </div>
+            </div>
+
+            <div class="instagram-cta">
+                <p><strong>Ready to Order?</strong></p>
+                <p>All orders are placed through Instagram DM</p>
+                <div class="instagram-handle">@sekta.na</div>
+                <a href="https://instagram.com/sekta.na" target="_blank" class="instagram-link">Follow & Order Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment & Delivery Section -->
+    <section class="payment-delivery">
+        <div class="container">
+            <h2>Payment & Delivery</h2>
+            <div class="payment-delivery-grid">
+                <div class="payment-delivery-section">
+                    <h3>Payment Methods</h3>
+                    <div class="payment-method">
+                        <h4>💳 EFT (Electronic Fund Transfer)</h4>
+                        <p>Bank transfer directly to Sekta's account. Fast and secure.</p>
+                    </div>
+                    <div class="payment-method">
+                        <h4>📱 E-Wallet</h4>
+                        <p>Pay using your preferred digital wallet. Quick and convenient.</p>
+                    </div>
+                    <div class="payment-method">
+                        <h4>💰 Cash on Delivery</h4>
+                        <p>Pay when your order arrives. No upfront payment required.</p>
+                    </div>
+                    <p style="margin-top: 1.5rem; color: #666; font-size: 0.9rem;"><strong>All payment forms accepted</strong> - Choose what works best for you.</p>
+                </div>
+
+                <div class="payment-delivery-section">
+                    <h3>Delivery Information</h3>
+                    <div class="delivery-info">
+                        <h4>📍 Namibia Wide</h4>
+                        <p>We deliver to all major locations across Namibia. Fast and reliable service.</p>
+                    </div>
+                    <div class="delivery-info">
+                        <h4>⏱️ Quick Turnaround</h4>
+                        <p>Orders are processed promptly after payment confirmation.</p>
+                    </div>
+                    <div class="delivery-info">
+                        <h4>📦 Safe Packaging</h4>
+                        <p>Your Sekta skullcap arrives in premium packaging, ready to wear.</p>
+                    </div>
+                    <p style="margin-top: 1.5rem; color: #666; font-size: 0.9rem;"><strong>Order Details</strong> - Confirm delivery address when placing your order via Instagram DM.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-items">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">Are Sekta skullcaps unisex?</div>
+                    <div class="faq-answer">
+                        Yes, all Sekta skullcaps are designed to be completely unisex. They feature a universal fit that suits all individuals, regardless of gender. Whether you're looking for a piece to complete your streetwear look or simply want a quality essential, our skullcaps work for everyone.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">What materials are used?</div>
+                    <div class="faq-answer">
+                        Sekta skullcaps are crafted from premium quality cotton. We prioritize comfort, durability, and longevity. The materials are chosen to ensure your skullcap maintains its shape and quality through regular wear.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">How do I place an order?</div>
+                    <div class="faq-answer">
+                        Placing an order is simple: Visit our Instagram page @sekta.na and send us a direct message with your order details (color preference, quantity, and delivery address). Our team will confirm your order and provide payment details. All payment methods (EFT, E-Wallet, Cash on Delivery) are accepted.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">What payment methods do you accept?</div>
+                    <div class="faq-answer">
+                        We accept all major payment forms: Electronic Fund Transfer (EFT), E-Wallet payments, and Cash on Delivery. Choose the method that works best for you—no restrictions. Select your preferred option when placing your order.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">How long does delivery take?</div>
+                    <div class="faq-answer">
+                        Delivery times depend on your location within Namibia. After payment confirmation, orders are processed quickly. We aim to get your Sekta skullcap to you as fast as possible. Specific delivery dates will be confirmed when you place your order via Instagram DM.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">Do you offer bulk orders or group discounts?</div>
+                    <div class="faq-answer">
+                        Yes! For bulk orders, promotions, bookings, and collaboration inquiries, please email us at sekta.brand@outlook.com with your details. We work with businesses, organizations, and influencers to create custom solutions.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">Can I return or exchange my order?</div>
+                    <div class="faq-answer">
+                        For any questions regarding returns, exchanges, or concerns with your order, please reach out to us on Instagram @sekta.na. We're here to ensure you're completely satisfied with your Sekta skullcap.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">Is Sekta a Namibian brand?</div>
+                    <div class="faq-answer">
+                        Yes! Sekta was established in May 2026 as a premium Namibian streetwear brand. We're proud to represent local excellence on the international stage, providing quality pieces that resonate with global street culture aesthetics.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-method">
+                    <h4>📸 Orders & General Inquiries</h4>
+                    <p>DM us on Instagram for orders and product questions</p>
+                    <a href="https://instagram.com/sekta.na" target="_blank" class="instagram-link">@sekta.na</a>
+                </div>
+
+                <div class="contact-method">
+                    <h4>📧 Promotions, Bookings & Collaborations</h4>
+                    <p>For partnerships, promotions, and collaboration opportunities, email us:</p>
+                    <div class="email-display">sekta.brand@outlook.com</div>
+                </div>
+
+                <div class="contact-method">
+                    <h4>✨ About Sekta</h4>
+                    <p>Established in May 2026 in Namibia, Sekta brings premium streetwear essentials to the world. We're not just a brand—we're a lifestyle.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 <strong>SEKTA</strong> - Premium Unisex Skullcaps</p>
+        <p>A Namibian Streetwear Brand | Established May 2026</p>
+        <p>Follow us on Instagram: <a href="https://instagram.com/sekta.na" target="_blank">@sekta.na</a></p>
+        <div class="footer-note">
+            <p>Order via Instagram DM | Collaborations & Inquiries: sekta.brand@outlook.com</p>
+            <p>All payment methods accepted | Delivery across Namibia</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            answer.classList.toggle('active');
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
